@@ -1,26 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ═══════════════════════════════════════════════════════
+   DESIGN SYSTEM: "Liquid Glass" — Dark Theme
+   
+   The glass effect is NOT just backdrop-blur. It replicates
+   the LiquidButton's SVG filter refraction technique:
+   feTurbulence → feDisplacementMap → feGaussianBlur
+   
+   Combined with the button's signature multi-layer inset
+   shadow system for glass edge simulation.
+   
+   Colors: MIT Mysore building palette
+   - Sky blue: #3b82f6 / #2563eb
+   - Building white: #f8fafc
+   - Foliage green accents: #22c55e (sparse)
+   - Base: Deep charcoal #0a0a0f
+   ═══════════════════════════════════════════════════════ */
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #07070d;
+  color: #f8fafc;
+}
+
+/* ── Liquid Glass Card ─────────────────────────────── */
+/* Mirrors the LiquidButton's glass structure:
+   1. Outer container with border-radius
+   2. Shadow overlay with multi-layer inset shadows (glass edge)
+   3. SVG-filter backdrop for optical refraction
+   4. Content layer on top */
+
+.liquid-glass {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+/* Layer 1: The glass edge shadows — same technique as LiquidButton */
+.liquid-glass-shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow:
+    /* Outer glow */
+    0 0 8px rgba(0, 0, 0, 0.15),
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    /* Inner glass edge highlights — same as LiquidButton */
+    inset 2px 2px 0.5px -2px rgba(255, 255, 255, 0.25),
+    inset -2px -2px 0.5px -2px rgba(255, 255, 255, 0.2),
+    inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.15),
+    inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.15),
+    /* Inner depth glow */
+    inset 0 0 12px 4px rgba(255, 255, 255, 0.03),
+    inset 0 0 4px 2px rgba(255, 255, 255, 0.02),
+    /* Outer rim light */
+    0 0 20px rgba(255, 255, 255, 0.03);
+}
+
+/* Layer 2: SVG filter backdrop — creates REAL refraction */
+.liquid-glass-backdrop {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+  isolation: isolate;
+  overflow: hidden;
+  backdrop-filter: url("#card-glass") blur(2px);
+  -webkit-backdrop-filter: url("#card-glass") blur(2px);
+}
+
+/* Layer 3: Tinted surface */
+.liquid-glass-surface {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+  background: rgba(15, 15, 25, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Layer 4: Content */
+.liquid-glass-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Hover interaction */
+.liquid-glass {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass:hover {
+  transform: translateY(-2px);
+}
+
+.liquid-glass:hover .liquid-glass-shadow {
+  box-shadow:
+    0 0 12px rgba(0, 0, 0, 0.2),
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    inset 2px 2px 0.5px -2px rgba(255, 255, 255, 0.35),
+    inset -2px -2px 0.5px -2px rgba(255, 255, 255, 0.3),
+    inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.2),
+    inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.2),
+    inset 0 0 16px 6px rgba(255, 255, 255, 0.04),
+    inset 0 0 4px 2px rgba(255, 255, 255, 0.03),
+    0 0 30px rgba(255, 255, 255, 0.04);
+}
+
+.liquid-glass-shadow {
+  transition: box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Accent variant (blue filled) ──────────────────── */
+.liquid-glass-accent .liquid-glass-surface {
+  background: linear-gradient(135deg, rgba(29, 78, 216, 0.7) 0%, rgba(37, 99, 235, 0.6) 100%);
+  border: 1px solid rgba(96, 165, 250, 0.2);
+}
+
+.liquid-glass-accent .liquid-glass-shadow {
+  box-shadow:
+    0 0 8px rgba(29, 78, 216, 0.2),
+    0 4px 24px rgba(29, 78, 216, 0.25),
+    inset 2px 2px 0.5px -2px rgba(255, 255, 255, 0.2),
+    inset -2px -2px 0.5px -2px rgba(255, 255, 255, 0.15),
+    inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.12),
+    inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.12),
+    inset 0 0 12px 4px rgba(96, 165, 250, 0.06),
+    0 0 40px rgba(59, 130, 246, 0.08);
+}
+
+/* ── Scrollbar hide ─────────────────────────────────── */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Page transition grid blink ────────────────────── */
+@keyframes grid-blink {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
 }
