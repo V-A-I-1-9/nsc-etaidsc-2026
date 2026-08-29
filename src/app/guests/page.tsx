@@ -11,9 +11,9 @@ import { ReactLenis } from '@studio-freight/react-lenis';
 
 const guestData = [
   { 
-    title: "Shruthi Sudhanava - Chief Guest", 
-    description: "Executive Director & Chief People Officer, Excelsoft Technologies\n\nA seasoned leader currently serving as Whole-Time Director and Chief People Officer. Responsibilities span people strategy, organizational capability, corporate communications, and CSR. Focuses on building future-ready teams, strengthening leadership pipelines, and aligning people initiatives with sustainable business growth.", 
-    link: "/guests/shruthi.png", 
+    title: "Sridhar Joies - Chief Guest", 
+    description: "Senior Director – Engineering, Excelsoft Technologies\n\nTechnology professional with 23+ years at Excelsoft, driving innovation in AI, digital assessments, and global ed-tech. Specializes in leading large-scale digital transformations, Generative AI integration, and building secure automated assessment systems.",
+    link: "/guests/sridhar.jpeg", 
     color: "rgba(10, 15, 30, 0.9)" 
   },
   { 
